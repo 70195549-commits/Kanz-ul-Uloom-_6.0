@@ -1,0 +1,1820 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KANZ-UL-ULOOM V6.0 — Grand Sanctuary of Knowledge</title>
+  <!-- Google Fonts for Crisp English, Arabic & Urdu Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Nastaliq+Urdu:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-obsidian: #070b14;
+      --bg-surface: #0d1424;
+      --bg-card: rgba(16, 24, 41, 0.78);
+      --bg-card-hover: rgba(22, 33, 56, 0.92);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-gold: rgba(234, 179, 8, 0.35);
+      --border-cyan: rgba(34, 211, 238, 0.35);
+      --gold: #f5b942;
+      --gold-soft: rgba(245, 185, 66, 0.14);
+      --cyan: #22d3ee;
+      --cyan-soft: rgba(34, 211, 238, 0.14);
+      --emerald: #10b981;
+      --emerald-soft: rgba(16, 185, 129, 0.14);
+      --purple: #a855f7;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --font-urdu: 'Noto Nastaliq Urdu', 'Amiri', serif;
+      --font-arabic: 'Amiri', serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-obsidian);
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(245, 185, 66, 0.07) 0%, transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(34, 211, 238, 0.08) 0%, transparent 45%),
+        linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      min-height: 100vh;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    body.urdu-mode {
+      font-family: var(--font-urdu);
+    }
+
+    /* Layout Shell */
+    .app-shell {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Left Slim Icon Dock */
+    .side-dock {
+      width: 72px;
+      background: rgba(9, 14, 26, 0.92);
+      border-right: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 0;
+      gap: 14px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      z-index: 40;
+      backdrop-filter: blur(16px);
+    }
+
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(245, 185, 66, 0.2), rgba(34, 211, 238, 0.2));
+      border: 1px solid var(--border-gold);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.2rem;
+      color: var(--gold);
+      margin-bottom: 12px;
+      cursor: pointer;
+    }
+
+    .dock-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      font-size: 1.15rem;
+      transition: all 0.2s ease;
+      position: relative;
+    }
+
+    .dock-btn:hover, .dock-btn.active {
+      background: var(--cyan-soft);
+      color: var(--cyan);
+      border-color: var(--border-cyan);
+      box-shadow: 0 0 18px rgba(34, 211, 238, 0.18);
+    }
+
+    .dock-btn[title]:hover::after {
+      content: attr(title);
+      position: absolute;
+      left: 56px;
+      background: #0f172a;
+      color: #fff;
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      white-space: nowrap;
+      border: 1px solid var(--border-subtle);
+      z-index: 50;
+      font-family: var(--font-sans);
+    }
+
+    .dock-spacer {
+      flex: 1;
+    }
+
+    /* Main Content Wrapper */
+    .main-area {
+      flex: 1;
+      padding: 20px 28px 40px;
+      max-width: 1480px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    /* Top Command Bar */
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: 24px;
+    }
+
+    .brand-title h1 {
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      background: linear-gradient(90deg, var(--gold) 0%, #fde68a 50%, var(--cyan) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand-title span {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      display: block;
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 260px;
+      max-width: 460px;
+      position: relative;
+    }
+
+    .search-box input {
+      width: 100%;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 11px 48px 11px 16px;
+      color: var(--text-main);
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .search-box input:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.12);
+    }
+
+    .search-kbd {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.06);
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+    }
+
+    .status-pills {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pill {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--border-subtle);
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .pill:hover {
+      border-color: var(--border-gold);
+    }
+
+    .pill.gold {
+      border-color: var(--border-gold);
+      color: var(--gold);
+    }
+
+    .pill.cyan {
+      border-color: var(--border-cyan);
+      color: var(--cyan);
+    }
+
+    /* View Switching */
+    .view-section {
+      display: none;
+      animation: fadeIn 0.28s ease;
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Front Page Bento Grid (Design #2) */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .bento-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 24px;
+      position: relative;
+      overflow: hidden;
+      backdrop-filter: blur(18px);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 255px;
+    }
+
+    .bento-card:hover {
+      transform: translateY(-3px);
+      background: var(--bg-card-hover);
+    }
+
+    .bento-card.gold-glow {
+      border-color: var(--border-gold);
+      box-shadow: inset 0 0 40px rgba(245, 185, 66, 0.04);
+    }
+
+    .bento-card.cyan-glow {
+      border-color: var(--border-cyan);
+      box-shadow: inset 0 0 40px rgba(34, 211, 238, 0.04);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .card-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      display: inline-block;
+      margin-bottom: 8px;
+    }
+
+    .badge-gold { background: var(--gold-soft); color: var(--gold); }
+    .badge-cyan { background: var(--cyan-soft); color: var(--cyan); }
+    .badge-emerald { background: var(--emerald-soft); color: var(--emerald); }
+
+    .card-title {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+
+    .card-arabic {
+      font-family: var(--font-arabic);
+      font-size: 1.35rem;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .card-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      max-width: 340px;
+    }
+
+    /* Circular Progress Ring */
+    .progress-ring {
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .ring-gold {
+      background: conic-gradient(var(--gold) 0% 74%, rgba(255,255,255,0.08) 74% 100%);
+    }
+
+    .ring-cyan {
+      background: conic-gradient(var(--cyan) 0% 48%, rgba(255,255,255,0.08) 48% 100%);
+    }
+
+    .ring-emerald {
+      background: conic-gradient(var(--emerald) 0% 92%, rgba(255,255,255,0.08) 92% 100%);
+    }
+
+    .progress-ring::before {
+      content: "";
+      position: absolute;
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: #0d1424;
+    }
+
+    .ring-text {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      line-height: 1.1;
+    }
+
+    .ring-text strong {
+      display: block;
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+
+    .ring-text small {
+      font-size: 0.65rem;
+      color: var(--text-muted);
+    }
+
+    .card-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-subtle);
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .mini-stats {
+      display: flex;
+      gap: 16px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .mini-stats strong {
+      color: #fff;
+      display: block;
+      font-size: 0.95rem;
+    }
+
+    .btn-primary {
+      padding: 10px 18px;
+      border-radius: 11px;
+      border: none;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #f5b942, #d97706);
+      color: #090d16;
+    }
+
+    .btn-gold:hover {
+      box-shadow: 0 0 20px rgba(245, 185, 66, 0.4);
+      transform: translateY(-1px);
+    }
+
+    .btn-cyan {
+      background: linear-gradient(135deg, #22d3ee, #0284c7);
+      color: #05111a;
+    }
+
+    .btn-cyan:hover {
+      box-shadow: 0 0 20px rgba(34, 211, 238, 0.4);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    /* AI Mentor Front Card */
+    .ai-chat-box {
+      background: rgba(7, 11, 20, 0.65);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 12px;
+      margin: 12px 0;
+      font-size: 0.85rem;
+      min-height: 74px;
+      max-height: 110px;
+      overflow-y: auto;
+    }
+
+    .ai-input-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .ai-input-row input {
+      flex: 1;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 9px 12px;
+      color: #fff;
+      font-size: 0.85rem;
+      outline: none;
+    }
+
+    /* Quick Study Strip on Home */
+    .quick-tools-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-top: 22px;
+    }
+
+    .tool-tile {
+      background: rgba(13, 20, 36, 0.8);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tool-tile:hover {
+      border-color: var(--border-gold);
+      background: rgba(20, 30, 52, 0.95);
+    }
+
+    .tool-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--gold-soft);
+      color: var(--gold);
+      display: grid;
+      place-items: center;
+      font-size: 1.15rem;
+      flex-shrink: 0;
+    }
+
+    /* INTERIOR LIBRARY & STUDY PORTAL */
+    .portal-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .folder-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .tab-btn {
+      padding: 10px 18px;
+      border-radius: 12px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab-btn.active.sacred {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: var(--gold-soft);
+    }
+
+    .tab-btn.active.kids {
+      border-color: var(--cyan);
+      color: var(--cyan);
+      background: var(--cyan-soft);
+    }
+
+    .tab-btn.active.tech {
+      border-color: var(--emerald);
+      color: var(--emerald);
+      background: var(--emerald-soft);
+    }
+
+    .sub-feature-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+      padding: 12px;
+      background: rgba(13, 20, 36, 0.7);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+    }
+
+    .interior-workspace {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 20px;
+    }
+
+    .panel-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 20px;
+    }
+
+    .panel-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Books Grid */
+    .books-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 14px;
+      max-height: 540px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .book-card {
+      background: rgba(10, 16, 30, 0.9);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: all 0.2s;
+    }
+
+    .book-card:hover {
+      border-color: var(--border-gold);
+      transform: translateY(-2px);
+    }
+
+    .book-cover {
+      height: 112px;
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      border: 1px solid rgba(255,255,255,0.1);
+      position: relative;
+    }
+
+    .cover-gold {
+      background: linear-gradient(145deg, #1e293b, #0f172a);
+      border-color: var(--border-gold);
+    }
+
+    .cover-cyan {
+      background: linear-gradient(145deg, #0e7490, #0f172a);
+      border-color: var(--border-cyan);
+    }
+
+    .cover-emerald {
+      background: linear-gradient(145deg, #065f46, #0f172a);
+      border-color: rgba(16, 185, 129, 0.4);
+    }
+
+    .book-tag {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .book-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.3;
+    }
+
+    .book-author {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .book-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .btn-sm {
+      padding: 6px 8px;
+      border-radius: 8px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      text-align: center;
+    }
+
+    /* Interactive Reader & Study Notes */
+    .reader-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .reader-page {
+      background: #090e1a;
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 18px;
+      min-height: 230px;
+      max-height: 300px;
+      overflow-y: auto;
+      font-size: 0.95rem;
+      line-height: 1.75;
+      color: #e2e8f0;
+      margin-bottom: 14px;
+    }
+
+    .reader-page .arabic-verse {
+      font-family: var(--font-arabic);
+      font-size: 1.5rem;
+      color: var(--gold);
+      text-align: right;
+      direction: rtl;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .code-snippet {
+      background: #04070d;
+      border: 1px solid var(--border-cyan);
+      border-radius: 10px;
+      padding: 12px;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: #67e8f9;
+      overflow-x: auto;
+      margin-top: 10px;
+    }
+
+    .notes-area textarea {
+      width: 100%;
+      background: #090e1a;
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 10px;
+      color: #fff;
+      font-size: 0.85rem;
+      min-height: 75px;
+      resize: vertical;
+      margin-bottom: 8px;
+    }
+
+    .saved-notes-list {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      max-height: 90px;
+      overflow-y: auto;
+    }
+
+    /* Modals for Quiz, Flashcards & Certificate */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 6, 14, 0.82);
+      backdrop-filter: blur(8px);
+      display: none;
+      place-items: center;
+      z-index: 100;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: grid;
+    }
+
+    .modal-card {
+      background: #0f172a;
+      border: 1px solid var(--border-gold);
+      border-radius: 20px;
+      max-width: 560px;
+      width: 100%;
+      padding: 26px;
+      position: relative;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .flashcard-box {
+      background: linear-gradient(145deg, #16223b, #0b1221);
+      border: 1px solid var(--border-cyan);
+      border-radius: 16px;
+      padding: 32px 20px;
+      text-align: center;
+      min-height: 170px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      margin: 16px 0;
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .cert-preview {
+      border: 3px double var(--gold);
+      background: radial-gradient(circle, #172036 0%, #090e1a 100%);
+      padding: 24px;
+      border-radius: 14px;
+      text-align: center;
+      margin: 14px 0;
+    }
+
+    .cert-preview h3 {
+      color: var(--gold);
+      letter-spacing: 1.5px;
+      font-size: 1.2rem;
+    }
+
+    @media (max-width: 1024px) {
+      .bento-grid, .interior-workspace {
+        grid-template-columns: 1fr;
+      }
+      .quick-tools-strip {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .app-shell {
+        flex-direction: column;
+      }
+      .side-dock {
+        width: 100%;
+        height: auto;
+        flex-direction: row;
+        justify-content: space-around;
+        padding: 10px;
+        position: static;
+      }
+      .brand-mark, .dock-spacer {
+        display: none;
+      }
+      .main-area {
+        padding: 16px;
+      }
+      .quick-tools-strip {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="app-shell">
+  <!-- Left Slim Navigation Dock -->
+  <aside class="side-dock">
+    <div class="brand-mark" onclick="showHome()" title="Kanz-ul-Uloom Home">ك</div>
+    <button class="dock-btn active" id="nav-home" onclick="showHome()" title="Home Sanctuary">🏠</button>
+    <button class="dock-btn" id="nav-sacred" onclick="openPortal('sacred')" title="Sacred Sciences & Library">🕌</button>
+    <button class="dock-btn" id="nav-kids" onclick="openPortal('kids')" title="Kids Global Academy">🌟</button>
+    <button class="dock-btn" id="nav-tech" onclick="openPortal('tech')" title="Robotics, AI & Engineering">🤖</button>
+    <button class="dock-btn" onclick="openModal('flashcards-modal')" title="Spaced Flashcards">🗂️</button>
+    <button class="dock-btn" onclick="openModal('quiz-modal')" title="Live Quiz & Gold Certificate">🏆</button>
+    <div class="dock-spacer"></div>
+    <button class="dock-btn" onclick="toggleLanguage()" title="Urdu / English Toggle">🌐</button>
+  </aside>
+
+  <!-- Main Workspace -->
+  <main class="main-area">
+    <!-- Top Command Bar -->
+    <header class="top-bar">
+      <div class="brand-title">
+        <h1>KANZ-UL-ULOOM V6.0</h1>
+        <span data-en="Grand Sanctuary of Sacred & Modern Knowledge" data-ur="علم و حکمت اور جدید ٹیکنالوجی کا جامع مرکز">Grand Sanctuary of Sacred & Modern Knowledge</span>
+      </div>
+
+      <div class="search-box">
+        <input type="text" id="global-search" placeholder="Search books, Surahs, Hadiths, ESP32, Python..." onkeyup="handleSearch(event)" />
+        <span class="search-kbd">Ctrl+K</span>
+      </div>
+
+      <div class="status-pills">
+        <div class="pill gold" title="Hijri Calendar">🌙 Jumada II 26, 1448 AH</div>
+        <div class="pill" onclick="toggleTimer()" id="focus-timer-pill" title="Click to Start/Pause 25m Focus Timer">⏱️ Focus: <strong id="timer-display">25:00</strong></div>
+        <div class="pill cyan" onclick="toggleLanguage()" id="lang-btn">🌐 <strong id="lang-label">EN / اردو</strong></div>
+      </div>
+    </header>
+
+    <!-- =========================================================
+         VIEW 1: FRONT PAGE (FUTURISTIC MIDNIGHT AI SANCTUARY)
+         ========================================================= -->
+    <section id="home-view" class="view-section active">
+      <div class="bento-grid">
+        <!-- Card 1: Sacred Sciences -->
+        <article class="bento-card gold-glow">
+          <div class="card-top">
+            <div>
+              <span class="card-badge badge-gold" data-en="Sacred Sciences" data-ur="علومِ دینیہ">Sacred Sciences</span>
+              <div class="card-arabic">كَنْزُ الْعُلُوم</div>
+              <h2 class="card-title" data-en="Kanz-ul-Uloom Portal" data-ur="قرآن، حدیث اور فقہ">Kanz-ul-Uloom Portal</h2>
+              <p class="card-desc" data-en="Quran Studio with Audio Tilawat, Tafsir Ibn Kathir, Sahih Bukhari, Seerat & Fiqh Library." data-ur="تلاوتِ قرآن، تفسیر ابنِ کثیر، صحیح بخاری، سیرت النبی ﷺ اور فقہ کی مکمل ڈیجیٹل لائبریری۔">
+                Quran Studio with Audio Tilawat, Tafsir Ibn Kathir, Sahih Bukhari, Seerat & Fiqh Library.
+              </p>
+            </div>
+            <div class="progress-ring ring-gold">
+              <div class="ring-text">
+                <strong style="color:var(--gold)">74%</strong>
+                <small>Studied</small>
+              </div>
+            </div>
+          </div>
+          <div class="card-bottom">
+            <div class="mini-stats">
+              <div><strong>114</strong>Surahs</div>
+              <div><strong>40K+</strong>Hadiths</div>
+              <div><strong>120+</strong>Books</div>
+            </div>
+            <button class="btn-primary btn-gold" onclick="openPortal('sacred')" data-en="Enter Sanctuary →" data-ur="لائبریری کھولیں ←">Enter Sanctuary →</button>
+          </div>
+        </article>
+
+        <!-- Card 2: Kids Global Academy -->
+        <article class="bento-card cyan-glow">
+          <div class="card-top">
+            <div>
+              <span class="card-badge badge-cyan" data-en="Kids Academy" data-ur="گلستانِ اطفال">Kids Academy</span>
+              <div class="card-arabic">گُلِسْتَانِ أَطْفَال</div>
+              <h2 class="card-title" data-en="Gulistan-e-Atfal" data-ur="بچوں کی اسلامی و سائنسی اکیڈمی">Gulistan-e-Atfal</h2>
+              <p class="card-desc" data-en="Interactive Qaida, Qasas-un-Nabiyeen, 40 Masnoon Duas, Illustrated Science & Badges." data-ur="نورانی قاعدہ، قصص النبیین، مسنون دعائیں، سائنسی کہانیاں اور بچوں کے دلچسپ کوئز۔">
+                Interactive Qaida, Qasas-un-Nabiyeen, 40 Masnoon Duas, Illustrated Science & Badges.
+              </p>
+            </div>
+            <div class="progress-ring ring-cyan">
+              <div class="ring-text">
+                <strong style="color:var(--cyan)">48%</strong>
+                <small>Stars</small>
+              </div>
+            </div>
+          </div>
+          <div class="card-bottom">
+            <div class="mini-stats">
+              <div><strong>85+</strong>Stories</div>
+              <div><strong>40</strong>Duas</div>
+              <div><strong>18</strong>Badges</div>
+            </div>
+            <button class="btn-primary btn-cyan" onclick="openPortal('kids')" data-en="Enter Kids Zone →" data-ur="بچوں کا پورٹل ←">Enter Kids Zone →</button>
+          </div>
+        </article>
+
+        <!-- Card 3: Robotics, AI & Engineering -->
+        <article class="bento-card cyan-glow">
+          <div class="card-top">
+            <div>
+              <span class="card-badge badge-emerald" data-en="Engineering & AI" data-ur="آفاق التقنیہ">Engineering & AI</span>
+              <div class="card-arabic">آفَاقُ التَّقْنِيَة</div>
+              <h2 class="card-title" data-en="Afaq-ut-Taqniyah" data-ur="روبوٹکس، اے آئی اور کوڈنگ لیب">Afaq-ut-Taqniyah</h2>
+              <p class="card-desc" data-en="ESP32 & Arduino Circuit Lab, Python Crash Course, AI Prompt Engineering & Tech Books." data-ur="ای ایس پی 32 سرکٹ لیب، پائتھن پروگرامنگ، مصنوعی ذہانت اور انجینئرنگ کی کتابیں۔">
+                ESP32 & Arduino Circuit Lab, Python Crash Course, AI Prompt Engineering & Tech Books.
+              </p>
+            </div>
+            <div class="progress-ring ring-emerald">
+              <div class="ring-text">
+                <strong style="color:var(--emerald)">92%</strong>
+                <small>Lab Ready</small>
+              </div>
+            </div>
+          </div>
+          <div class="card-bottom">
+            <div class="mini-stats">
+              <div><strong>35+</strong>ESP32 Labs</div>
+              <div><strong>60+</strong>Tech Books</div>
+              <div><strong>Live</strong>Code</div>
+            </div>
+            <button class="btn-primary btn-cyan" onclick="openPortal('tech')" data-en="Enter Tech Lab →" data-ur="ٹیک لیب کھولیں ←">Enter Tech Lab →</button>
+          </div>
+        </article>
+
+        <!-- Card 4: Hidayah AI Mentor Widget -->
+        <article class="bento-card gold-glow">
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span class="card-badge badge-gold">✨ Hidayah AI Mentor</span>
+              <span style="font-size:0.75rem; color:var(--emerald);">● Online</span>
+            </div>
+            <h2 class="card-title" style="font-size:1.25rem;" data-en="Interactive Study Assistant" data-ur="ذاتی تعلیمی اور تحقیقی معاون">Interactive Study Assistant</h2>
+            <div class="ai-chat-box" id="ai-chat-log">
+              <strong style="color:var(--gold);">Hidayah AI:</strong> Assalamu Alaikum! Ask me about any Surah, Hadith, kids story, or ESP32/Python code.
+            </div>
+          </div>
+          <div class="ai-input-row">
+            <input type="text" id="ai-prompt-input" placeholder="Ask Hidayah AI (e.g., 'Explain Surah Al-Asr' or 'ESP32 blink code')..." onkeypress="if(event.key==='Enter') askMentor()" />
+            <button class="btn-primary btn-gold" onclick="askMentor()">Ask</button>
+          </div>
+        </article>
+      </div>
+
+      <!-- Bottom Quick Study Tools Strip -->
+      <div class="quick-tools-strip">
+        <div class="tool-tile" onclick="openModal('quiz-modal')">
+          <div class="tool-icon">🏆</div>
+          <div>
+            <strong style="display:block; font-size:0.9rem;">Live Quiz & Certificate</strong>
+            <small style="color:var(--text-muted); font-size:0.76rem;">Generate Gold Transcript</small>
+          </div>
+        </div>
+        <div class="tool-tile" onclick="openModal('flashcards-modal')">
+          <div class="tool-icon" style="background:var(--cyan-soft); color:var(--cyan);">🗂️</div>
+          <div>
+            <strong style="display:block; font-size:0.9rem;">Spaced Flashcards</strong>
+            <small style="color:var(--text-muted); font-size:0.76rem;">Active-Recall Memory Deck</small>
+          </div>
+        </div>
+        <div class="tool-tile" onclick="openPortal('sacred', 'quran-studio')">
+          <div class="tool-icon" style="background:var(--emerald-soft); color:var(--emerald);">📖</div>
+          <div>
+            <strong style="display:block; font-size:0.9rem;">Quran & Hadith Studio</strong>
+            <small style="color:var(--text-muted); font-size:0.76rem;">Word-by-Word & Audio</small>
+          </div>
+        </div>
+        <div class="tool-tile" onclick="openPortal('sacred', 'bookmarks')">
+          <div class="tool-icon">🔖</div>
+          <div>
+            <strong style="display:block; font-size:0.9rem;">Saved Study Notes</strong>
+            <small style="color:var(--text-muted); font-size:0.76rem;" id="notes-count-label">Offline Bookmarks Ready</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         VIEW 2: INTERIOR LIBRARY & STUDY PORTAL
+         ========================================================= -->
+    <section id="portal-view" class="view-section">
+      <div class="portal-header">
+        <button class="btn-outline" onclick="showHome()">← Back to Sanctuary Home</button>
+
+        <div class="folder-tabs">
+          <button class="tab-btn sacred active" id="tab-sacred" onclick="switchFolder('sacred')">🕌 Sacred Sciences (Books & Quran)</button>
+          <button class="tab-btn kids" id="tab-kids" onclick="switchFolder('kids')">🌟 Kids Academy (Stories & Qaida)</button>
+          <button class="tab-btn tech" id="tab-tech" onclick="switchFolder('tech')">🤖 Robotics, AI & Coding Lab</button>
+        </div>
+      </div>
+
+      <!-- Sub-feature Studio Bar -->
+      <div class="sub-feature-bar" id="studio-controls">
+        <!-- Dynamically populated based on active folder -->
+      </div>
+
+      <!-- Split Workspace: Left = Books Shelf | Right = Interactive Reader & Study Notes -->
+      <div class="interior-workspace">
+        <!-- Left Panel: Extensive Books Shelf -->
+        <div class="panel-box">
+          <div class="panel-title">
+            <span id="shelf-heading">📚 Sacred Sciences Digital Library</span>
+            <span style="font-size:0.78rem; color:var(--gold);" id="book-counter">8 Featured Volumes</span>
+          </div>
+          <div class="books-grid" id="books-grid">
+            <!-- Books injected by JS -->
+          </div>
+        </div>
+
+        <!-- Right Panel: Interactive Reader & Study Notes -->
+        <div class="panel-box">
+          <div class="panel-title">
+            <span id="reader-book-title">📖 Interactive Reader & Study</span>
+            <div style="display:flex; gap:6px;">
+              <button class="btn-outline" onclick="highlightSelectedText()" title="Highlight Selected Text">🖍️ Highlight</button>
+              <button class="btn-outline" onclick="bookmarkCurrentBook()" title="Save Bookmark">🔖 Bookmark</button>
+            </div>
+          </div>
+
+          <div class="reader-page" id="reader-content">
+            <!-- Active book chapter / studio content renders here -->
+          </div>
+
+          <div class="notes-area">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+              <strong style="font-size:0.85rem; color:var(--cyan);">📝 Personal Study Notes (Saved Offline)</strong>
+              <button class="btn-sm btn-gold" onclick="saveStudyNote()">Save Note</button>
+            </div>
+            <textarea id="note-input" placeholder="Write your study reflections, Hadith takeaways, or circuit notes here..."></textarea>
+            <div class="saved-notes-list" id="saved-notes-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- =========================================================
+     MODAL 1: LIVE QUIZ & GOLD CERTIFICATE GENERATOR
+     ========================================================= -->
+<div class="modal-backdrop" id="quiz-modal">
+  <div class="modal-card">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+      <h2 style="font-size:1.2rem; color:var(--gold);">🏆 Live Assessment & Gold Certificate</h2>
+      <button class="btn-outline" onclick="closeModal('quiz-modal')">✕</button>
+    </div>
+
+    <div id="quiz-stage">
+      <p style="font-size:0.86rem; color:var(--text-muted); margin-bottom:14px;">Answer 3 quick questions across Sacred Sciences, Science & Tech to unlock your official Gold Transcript.</p>
+      <div id="quiz-questions-container"></div>
+      <button class="btn-primary btn-gold" style="width:100%; justify-content:center; margin-top:12px;" onclick="submitQuiz()">Submit & Generate Gold Certificate</button>
+    </div>
+
+    <div id="certificate-stage" style="display:none;">
+      <div class="cert-preview" id="cert-printable">
+        <p style="font-size:0.75rem; color:var(--cyan); letter-spacing:2px;">KANZ-UL-ULOOM V6.0 SANCTUARY</p>
+        <h3>GOLD TRANSCRIPT OF EXCELLENCE</h3>
+        <p style="font-size:0.85rem; margin:10px 0;">This certifies that</p>
+        <input type="text" id="cert-student-name" value="Talib-ul-Ilm" style="background:transparent; border:none; border-bottom:1px solid var(--gold); color:#fff; font-size:1.25rem; font-weight:800; text-align:center; width:80%; margin-bottom:10px;" />
+        <p style="font-size:0.82rem; color:var(--text-muted);">has successfully passed the Knowledge Assessment with Score: <strong id="cert-score" style="color:var(--gold);">100%</strong></p>
+        <p style="font-size:0.72rem; color:var(--text-muted); margin-top:10px;">Verified Digital Seal • Jumada II 1448 AH</p>
+      </div>
+      <div style="display:flex; gap:10px;">
+        <button class="btn-primary btn-gold" style="flex:1; justify-content:center;" onclick="downloadCertificate()">⬇️ Download Certificate</button>
+        <button class="btn-outline" onclick="resetQuiz()">Retake Quiz</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- =========================================================
+     MODAL 2: SPACED-REPETITION FLASHCARDS
+     ========================================================= -->
+<div class="modal-backdrop" id="flashcards-modal">
+  <div class="modal-card">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <h2 style="font-size:1.2rem; color:var(--cyan);">🗂️ Spaced-Repetition Flashcards</h2>
+      <button class="btn-outline" onclick="closeModal('flashcards-modal')">✕</button>
+    </div>
+    <p style="font-size:0.8rem; color:var(--text-muted); margin-top:4px;">Click the card below to flip between Question and Answer.</p>
+
+    <div class="flashcard-box" id="flashcard-display" onclick="flipFlashcard()">
+      Loading card...
+    </div>
+
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <button class="btn-outline" onclick="prevFlashcard()">← Previous</button>
+      <span style="font-size:0.82rem; color:var(--text-muted);" id="flashcard-index">1 / 6</span>
+      <button class="btn-primary btn-cyan" onclick="nextFlashcard()">Next Card →</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  /* =========================================================
+     DATA REPOSITORY: BOOKS, STUDIOS, FLASHCARDS & QUIZZES
+     ========================================================= */
+  const libraryData = {
+    sacred: {
+      heading: "🕌 Kanz-ul-Uloom — Sacred Sciences Library",
+      studioButtons: [
+        { label: "📖 Quran Studio (Surah & Audio)", action: "loadQuranStudio()" },
+        { label: "📜 Hadith Search & Sanad", action: "loadHadithStudio()" },
+        { label: "🧭 Qibla & Namaz Barakah", action: "loadQiblaStudio()" }
+      ],
+      books: [
+        {
+          id: "tafsir-ibn-kathir",
+          title: "Tafsir Ibn Kathir (Complete)",
+          author: "Imam Hafiz Ibn Kathir",
+          tag: "Tafsir-ul-Quran",
+          cover: "cover-gold",
+          content: `<span class="arabic-verse">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ • الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ</span>
+            <strong>Surah Al-Fatihah — Commentary:</strong><br>
+            Imam Ibn Kathir explains that <em>Al-Fatihah</em> is the Opening of the Book (Umm al-Kitab) and summarizes the core pillars of Tawheed, Divine Mercy, Accountability on the Day of Judgment, and seeking guidance upon the Straight Path (Sirat al-Mustaqeem).`
+        },
+        {
+          id: "maariful-quran",
+          title: "Maariful Quran (8 Volumes)",
+          author: "Mufti Muhammad Shafi",
+          tag: "Urdu & English Tafsir",
+          cover: "cover-gold",
+          content: `<span class="arabic-verse">وَالْعَصْرِ ﴿١﴾ إِنَّ الْإِنسَانَ لَفِي خُسْرٍ ﴿٢﴾</span>
+            <strong>Surah Al-Asr — Summary:</strong><br>
+            Time itself bears witness that humanity is in loss except those who embody four qualities: True Faith (Iman), Righteous Deeds (Amal-us-Salih), Mutual Counselling in Truth (Haqq), and Perseverance (Sabr).`
+        },
+        {
+          id: "sahih-bukhari",
+          title: "Sahih Al-Bukhari",
+          author: "Imam Muhammad al-Bukhari",
+          tag: "Hadith Collection",
+          cover: "cover-gold",
+          content: `<span class="arabic-verse">إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ، وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى</span>
+            <strong>Hadith #1 (Book of Revelation):</strong><br>
+            Narrated 'Umar bin Al-Khattab (RA): I heard Allah's Messenger ﷺ saying, "The reward of deeds depends upon the intentions and every person will get the reward according to what he has intended."`
+        },
+        {
+          id: "sahih-muslim",
+          title: "Sahih Muslim",
+          author: "Imam Muslim ibn al-Hajjaj",
+          tag: "Hadith Collection",
+          cover: "cover-gold",
+          content: `<span class="arabic-verse">مَنْ سَلَكَ طَرِيقًا يَلْتَمِسُ فِيهِ عِلْمًا سَهَّلَ اللَّهُ لَهُ بِهِ طَرِيقًا إِلَى الْجَنَّةِ</span>
+            <strong>Virtue of Seeking Knowledge:</strong><br>
+            "Whoever treads a path in search of knowledge, Allah makes easy for him a path to Paradise." (Sahih Muslim 2699)`
+        },
+        {
+          id: "riyadh-us-saliheen",
+          title: "Riyadh-us-Saliheen",
+          author: "Imam An-Nawawi",
+          tag: "Ethics & Spirituality",
+          cover: "cover-gold",
+          content: `<strong>Chapter on Sincerity & Presence of Heart:</strong><br>
+            Riyadh-us-Saliheen (Gardens of the Righteous) compiles 1,896 authentic Hadiths covering character building, patience, truthfulness, gratitude, and daily Prophetic etiquette.`
+        },
+        {
+          id: "raheeq-al-makhtum",
+          title: "Ar-Raheeq Al-Makhtum",
+          author: "Safiur Rahman Mubarakpuri",
+          tag: "Seerat-un-Nabi ﷺ",
+          cover: "cover-gold",
+          content: `<strong>The Sealed Nectar — Biography of the Prophet ﷺ:</strong><br>
+            Award-winning chronological biography detailing life in Makkah, the Hijrah to Madinah, the Charter of Madinah, and the mercy of Prophet Muhammad ﷺ to all worlds.`
+        },
+        {
+          id: "fiqh-al-islami",
+          title: "Al-Fiqh Al-Islami",
+          author: "Dr. Wahbah Al-Zuhayli",
+          tag: "Islamic Jurisprudence",
+          cover: "cover-gold",
+          content: `<strong>Foundations of Ibadah & Mu'amalat:</strong><br>
+            Comprehensive comparative study of Purification (Taharah), Salah, Zakah, Sawm, Hajj, and ethical Islamic financial transactions.`
+        },
+        {
+          id: "bahishti-zewar",
+          title: "Bahishti Zewar (Complete)",
+          author: "Maulana Ashraf Ali Thanwi",
+          tag: "Daily Rulings & Adab",
+          cover: "cover-gold",
+          content: `<strong>Essential Daily Islamic Guide:</strong><br>
+            Practical handbook covering daily prayers, family rights, social etiquette, and personal spiritual purification in clear, accessible chapters.`
+        }
+      ]
+    },
+    kids: {
+      heading: "🌟 Gulistan-e-Atfal — Kids Global Academy",
+      studioButtons: [
+        { label: "🔤 Interactive Qaida & Makharij", action: "loadKidsQaida()" },
+        { label: "🤲 40 Masnoon Duas", action: "loadKidsDuas()" },
+        { label: "⭐ My Stars & Rewards (18)", action: "loadKidsBadges()" }
+      ],
+      books: [
+        {
+          id: "qasas-un-nabiyeen",
+          title: "Qasas-un-Nabiyeen (Kids)",
+          author: "Sayyid Abul Hasan Ali Nadwi",
+          tag: "Prophets' Stories",
+          cover: "cover-cyan",
+          content: `<strong>Story of Prophet Ibrahim (AS) & The Stars:</strong><br>
+            Young Ibrahim (AS) looked up at the night sky, seeing a bright star, the moon, and the rising sun—realizing that true worship belongs only to the Creator who never sets or fades away!`
+        },
+        {
+          id: "sahaba-stories",
+          title: "Sahaba Kiraam ke Qissay",
+          author: "Kids Heritage Series",
+          tag: "Inspiring Heroes",
+          cover: "cover-cyan",
+          content: `<strong>Honesty of Young Companions:</strong><br>
+            Discover how young companions like Anas ibn Malik (RA) and Abdullah ibn Abbas (RA) loved learning, respected elders, and always spoke the truth.`
+        },
+        {
+          id: "kids-science-encyclopedia",
+          title: "Illustrated Science for Kids",
+          author: "Global STEM Kids",
+          tag: "Fun Experiments",
+          cover: "cover-cyan",
+          content: `<strong>Why is the Sky Blue? & Solar System Wonders:</strong><br>
+            Sunlight contains all colors of the rainbow! When sunlight hits Earth's atmosphere, blue light scatters in every direction—painting our daytime sky bright blue.`
+        },
+        {
+          id: "moral-fables",
+          title: "Moral Stories & Fables",
+          author: "Gulistan Editorial",
+          tag: "Akhlaq & Character",
+          cover: "cover-cyan",
+          content: `<strong>The Kind Boy & The Thirsty Bird:</strong><br>
+            A small act of kindness—giving water to a thirsty creature—brings immense blessings and teaches empathy in everyday life.`
+        },
+        {
+          id: "40-duas-book",
+          title: "40 Masnoon Duas Illustrated",
+          author: "Kids Academy Press",
+          tag: "Daily Supplications",
+          cover: "cover-cyan",
+          content: `<span class="arabic-verse">رَبِّ زِدْنِي عِلْمًا</span>
+            <strong>Dua Before Studying:</strong><br>
+            "Rabbi Zidni Ilma" — O my Lord, increase me in knowledge! Say this before opening your books every day.`
+        },
+        {
+          id: "space-ocean-atlas",
+          title: "Wonders of Space & Oceans",
+          author: "Junior Explorers",
+          tag: "Nature & Discovery",
+          cover: "cover-cyan",
+          content: `<strong>Deep Sea Mysteries:</strong><br>
+            More than 80% of Earth's oceans are still unexplored! Beneath the waves live glowing creatures designed with extraordinary precision.`
+        }
+      ]
+    },
+    tech: {
+      heading: "🤖 Afaq-ut-Taqniyah — Robotics, AI & Engineering",
+      studioButtons: [
+        { label: "⚡ ESP32 Live Circuit Lab", action: "loadEsp32Lab()" },
+        { label: "🐍 Python & AI Prompt Sandbox", action: "loadPythonLab()" },
+        { label: "🔌 Wiring Diagrams Viewer", action: "loadWiringViewer()" }
+      ],
+      books: [
+        {
+          id: "esp32-arduino-guide",
+          title: "Getting Started with ESP32",
+          author: "Afaq Embedded Lab",
+          tag: "IoT & Microcontrollers",
+          cover: "cover-emerald",
+          content: `<strong>ESP32 Dual-Core Wi-Fi & Bluetooth Architecture:</strong><br>
+            The ESP32 features a 240MHz dual-core Xtensa processor, built-in Wi-Fi/BLE, ADC/DAC pins, and PWM channels for smart robotics.<div class="code-snippet">// ESP32 LED Blink & Serial Monitor
+void setup() {
+  pinMode(2, OUTPUT);
+  Serial.begin(115200);
+}
+void loop() {
+  digitalWrite(2, HIGH);
+  Serial.println("Kanz-ul-Uloom ESP32 Active!");
+  delay(1000);
+  digitalWrite(2, LOW);
+  delay(1000);
+}</div>`
+        },
+        {
+          id: "python-crash-course",
+          title: "Python Crash Course",
+          author: "Eric Matthes / Tech Edition",
+          tag: "Programming",
+          cover: "cover-emerald",
+          content: `<strong>Clean Python Functions & Data Structures:</strong><br>
+            Master lists, dictionaries, APIs, and automation scripts.<div class="code-snippet"># Smart Study Tracker in Python
+modules = ["Quran Studio", "ESP32 Lab", "AI Prompts"]
+for idx, m in enumerate(modules, 1):
+    print(f"{idx}. Active Module: {m}")</div>`
+        },
+        {
+          id: "ai-modern-approach",
+          title: "Artificial Intelligence & LLMs",
+          author: "Afaq AI Research",
+          tag: "AI & Prompt Engineering",
+          cover: "cover-emerald",
+          content: `<strong>Prompt Engineering & Neural Architectures:</strong><br>
+            Learn structured prompting (Role + Context + Constraints + Output Format), Retrieval-Augmented Generation (RAG), and edge AI deployment.`
+        },
+        {
+          id: "practical-electronics",
+          title: "Practical Electronics & Sensors",
+          author: "Paul Scherz / Lab Notes",
+          tag: "Hardware & Circuits",
+          cover: "cover-emerald",
+          content: `<strong>Ohm's Law, Voltage Dividers & Ultrasonic Sensors:</strong><br>
+            Understand V = I × R, pull-up resistors, I2C communication (SDA/SCL), and motor drivers (L298N) for autonomous rovers.`
+        },
+        {
+          id: "smart-home-iot",
+          title: "Smart Home IoT Blueprints",
+          author: "Afaq Engineering",
+          tag: "IoT Projects",
+          cover: "cover-emerald",
+          content: `<strong>MQTT & Web Dashboard Control:</strong><br>
+            Connect DHT22 temperature sensors and relay modules to an ESP32 web server for real-time home automation.`
+        },
+        {
+          id: "robotics-kinematics",
+          title: "Autonomous Robotics & ROS2",
+          author: "Robotics Institute",
+          tag: "Robotics",
+          cover: "cover-emerald",
+          content: `<strong>PID Control & Line-Following Algorithms:</strong><br>
+            Implement Proportional-Integral-Derivative (PID) loops to keep wheeled robots smoothly aligned on high-speed tracks.`
+        }
+      ]
+    }
+  };
+
+  const flashcardsData = [
+    { q: "What does 'Rabbi Zidni Ilma' mean?", a: "O my Lord, increase me in knowledge! (Surah Taha 20:114)" },
+    { q: "What is the first Hadith in Sahih Al-Bukhari about?", a: "Actions are judged by intentions (Innamal A'malu bin-Niyyat)." },
+    { q: "Which built-in wireless features does the ESP32 chip have?", a: "Dual-mode Wi-Fi (2.4 GHz) and Bluetooth / BLE." },
+    { q: "What formula represents Ohm's Law in electronics?", a: "V = I × R (Voltage = Current × Resistance)." },
+    { q: "Who authored 'Ar-Raheeq Al-Makhtum' (The Sealed Nectar)?", a: "Sheikh Safiur Rahman Mubarakpuri." },
+    { q: "Which Python keyword is used to define a function?", a: "def (e.g., def calculate_score():)" }
+  ];
+
+  const quizQuestions = [
+    {
+      q: "1. According to Sahih Muslim, what does Allah make easy for the person who treads a path seeking knowledge?",
+      options: ["A path to wealth", "A path to Paradise (Jannah)", "A path to fame"],
+      correct: 1
+    },
+    {
+      q: "2. Which microcontroller is featured in Afaq-ut-Taqniyah for Wi-Fi & IoT robotics projects?",
+      options: ["ESP32", "555 Timer", "CD-ROM Drive"],
+      correct: 0
+    },
+    {
+      q: "3. Which book in Gulistan-e-Atfal teaches the stories of the Prophets for children?",
+      options: ["Qasas-un-Nabiyeen", "Python Crash Course", "Practical Electronics"],
+      correct: 0
+    }
+  ];
+
+  /* =========================================================
+     STATE & NAVIGATION FUNCTIONS
+     ========================================================= */
+  let currentLang = "en";
+  let currentFolder = "sacred";
+  let currentBookTitle = "Tafsir Ibn Kathir (Complete)";
+  let flashcardIdx = 0;
+  let showingAnswer = false;
+  let timerSeconds = 25 * 60;
+  let timerInterval = null;
+
+  function showHome() {
+    document.getElementById("home-view").classList.add("active");
+    document.getElementById("portal-view").classList.remove("active");
+    setActiveDock("nav-home");
+  }
+
+  function openPortal(folder, subAction = null) {
+    document.getElementById("home-view").classList.remove("active");
+    document.getElementById("portal-view").classList.add("active");
+    switchFolder(folder);
+
+    if (subAction === "quran-studio") loadQuranStudio();
+    if (subAction === "bookmarks") renderSavedNotes();
+  }
+
+  function setActiveDock(id) {
+    document.querySelectorAll(".dock-btn").forEach(b => b.classList.remove("active"));
+    const target = document.getElementById(id);
+    if (target) target.classList.add("active");
+  }
+
+  function switchFolder(folder) {
+    currentFolder = folder;
+    setActiveDock("nav-" + folder);
+
+    document.querySelectorAll(".tab-btn").forEach(btn => btn.classList.remove("active"));
+    document.getElementById("tab-" + folder).classList.add("active");
+
+    const data = libraryData[folder];
+    document.getElementById("shelf-heading").textContent = data.heading;
+    document.getElementById("book-counter").textContent = `${data.books.length} Featured Volumes`;
+
+    // Render Studio Controls
+    const studioBar = document.getElementById("studio-controls");
+    studioBar.innerHTML = data.studioButtons.map(b =>
+      `<button class="btn-outline" onclick="${b.action}">${b.label}</button>`
+    ).join("");
+
+    // Render Books Grid
+    const grid = document.getElementById("books-grid");
+    grid.innerHTML = data.books.map(book => `
+      <div class="book-card">
+        <div>
+          <div class="book-cover ${book.cover}">
+            <span class="book-tag">${book.tag}</span>
+            <div class="book-title">${book.title}</div>
+          </div>
+          <div class="book-author">${book.author}</div>
+        </div>
+        <div class="book-actions">
+          <button class="btn-sm btn-gold" onclick="readBook('${folder}', '${book.id}')">Read Now</button>
+          <button class="btn-sm btn-outline" onclick="focusNotes('${book.title}')">Notes</button>
+        </div>
+      </div>
+    `).join("");
+
+    // Open first book by default
+    if (data.books.length > 0) {
+      readBook(folder, data.books[0].id);
+    }
+  }
+
+  function readBook(folder, bookId) {
+    const book = libraryData[folder].books.find(b => b.id === bookId);
+    if (!book) return;
+    currentBookTitle = book.title;
+    document.getElementById("reader-book-title").textContent = `📖 ${book.title}`;
+    document.getElementById("reader-content").innerHTML = book.content;
+    renderSavedNotes();
+  }
+
+  /* =========================================================
+     INTERACTIVE STUDIOS (QURAN, HADITH, KIDS, ROBOTICS)
+     ========================================================= */
+  function loadQuranStudio() {
+    document.getElementById("reader-book-title").textContent = "📖 Interactive Quran Studio — Surah Al-Mulk";
+    document.getElementById("reader-content").innerHTML = `
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; background:rgba(245,185,66,0.1); padding:8px 12px; border-radius:8px;">
+        <span style="color:var(--gold); font-weight:700;">🔊 Audio Tilawat: Mishary Rashid Alafasy</span>
+        <button class="btn-sm btn-gold" onclick="alert('Audio Tilawat Player Ready: Connect your MP3 stream URL in production.')">▶ Play Ayah</button>
+      </div>
+      <span class="arabic-verse">تَبَارَكَ الَّذِي بِيَدِهِ الْمُلْكُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ ﴿١﴾</span>
+      <strong>Word-by-Word & Translation:</strong><br>
+      <em>Tabaraka</em> (Blessed is) <em>alladhi</em> (He in whose) <em>biyadihi</em> (hand is) <em>al-mulku</em> (the dominion), and He is over all things competent.<br><br>
+      <span class="arabic-verse">الَّذِي خَلَقَ الْمَوْتَ وَالْحَيَاةَ لِيَبْلُوَكُمْ أَيُّكُمْ أَحْسَنُ عَمَلًا ﴿٢﴾</span>
+      "[He] who created death and life to test you [as to] which of you is best in deed."
+    `;
+  }
+
+  function loadHadithStudio() {
+    document.getElementById("reader-book-title").textContent = "📜 Hadith Sanad & Topic Explorer";
+    document.getElementById("reader-content").innerHTML = `
+      <strong>Topic: Mercy & Brotherhood (Sahih Bukhari & Muslim)</strong><br><br>
+      <span class="arabic-verse">لَا يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لِأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ</span>
+      "None of you truly believes until he loves for his brother what he loves for himself."<br>
+      <small style="color:var(--cyan);">Grade: Muttafaqun Alayh (Agreed Upon) • Narrator: Anas ibn Malik (RA)</small>
+    `;
+  }
+
+  function loadQiblaStudio() {
+    document.getElementById("reader-book-title").textContent = "🧭 Qibla Direction & Daily Barakah";
+    document.getElementById("reader-content").innerHTML = `
+      <strong>Qibla Bearing (Pakistan / South Asia Region):</strong> ~260° West-Northwest towards Makkah Al-Mukarramah.<br><br>
+      <strong>Peak Study Barakah Windows:</strong>
+      <ul style="margin-left:18px; margin-top:6px;">
+        <li><strong>Fajr to Ishraq:</strong> Best for Quran memorization & deep conceptual study.</li>
+        <li><strong>Asr to Maghrib:</strong> Best for revision, flashcards & coding practice.</li>
+      </ul>
+    `;
+  }
+
+  function loadKidsQaida() {
+    document.getElementById("reader-book-title").textContent = "🔤 Interactive Noorani Qaida";
+    document.getElementById("reader-content").innerHTML = `
+      <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:10px; text-align:center;">
+        <div style="padding:14px; background:#131d33; border-radius:10px; font-family:var(--font-arabic); font-size:1.8rem; color:var(--gold);">ا<br><small style="font-size:0.75rem; font-family:var(--font-sans); color:#fff;">Alif</small></div>
+        <div style="padding:14px; background:#131d33; border-radius:10px; font-family:var(--font-arabic); font-size:1.8rem; color:var(--cyan);">ب<br><small style="font-size:0.75rem; font-family:var(--font-sans); color:#fff;">Baa</small></div>
+        <div style="padding:14px; background:#131d33; border-radius:10px; font-family:var(--font-arabic); font-size:1.8rem; color:var(--emerald);">ت<br><small style="font-size:0.75rem; font-family:var(--font-sans); color:#fff;">Taa</small></div>
+        <div style="padding:14px; background:#131d33; border-radius:10px; font-family:var(--font-arabic); font-size:1.8rem; color:var(--gold);">ث<br><small style="font-size:0.75rem; font-family:var(--font-sans); color:#fff;">Thaa</small></div>
+      </div>
+      <p style="margin-top:12px;">Practice Makharij (articulation points) clearly with parents or teachers to earn your <strong>Tajweed Star Badge</strong>!</p>
+    `;
+  }
+
+  function loadKidsDuas() {
+    readBook("kids", "40-duas-book");
+  }
+
+  function loadKidsBadges() {
+    document.getElementById("reader-book-title").textContent = "⭐ Kids Achievement Badges";
+    document.getElementById("reader-content").innerHTML = `
+      <strong>Earned Badges (18 / 25):</strong><br><br>
+      🌟 <strong>Early Bird Reader</strong> — Completed 5 Prophet Stories<br>
+      🤲 <strong>Dua Champion</strong> — Memorized 20 Masnoon Duas<br>
+      🔬 <strong>Junior Scientist</strong> — Finished Space & Ocean Quiz
+    `;
+  }
+
+  function loadEsp32Lab() {
+    readBook("tech", "esp32-arduino-guide");
+  }
+
+  function loadPythonLab() {
+    readBook("tech", "python-crash-course");
+  }
+
+  function loadWiringViewer() {
+    document.getElementById("reader-book-title").textContent = "🔌 ESP32 + Ultrasonic Sensor (HC-SR04) Wiring";
+    document.getElementById("reader-content").innerHTML = `
+      <strong>Pinout Connections:</strong>
+      <div class="code-snippet">HC-SR04 VCC  --->  ESP32 5V (VIN)
+HC-SR04 GND  --->  ESP32 GND
+HC-SR04 TRIG --->  ESP32 GPIO 5
+HC-SR04 ECHO --->  ESP32 GPIO 18 (via 1k/2k voltage divider)</div>
+      <p style="margin-top:10px;">Use this circuit for obstacle-avoiding robots and smart distance alerts.</p>
+    `;
+  }
+
+  /* =========================================================
+     HIGHLIGHTER & OFFLINE STUDY NOTES (LOCALSTORAGE)
+     ========================================================= */
+  function highlightSelectedText() {
+    const sel = window.getSelection();
+    if (!sel.rangeCount || sel.isCollapsed) {
+      alert("Select any text inside the reader box first to highlight it!");
+      return;
+    }
+    const range = sel.getRangeAt(0);
+    const span = document.createElement("mark");
+    span.style.background = "rgba(245, 185, 66, 0.35)";
+    span.style.color = "#fff";
+    span.style.padding = "1px 4px";
+    span.style.borderRadius = "4px";
+    try {
+      range.surroundContents(span);
+      sel.removeAllRanges();
+    } catch (e) {
+      alert("Highlight applied to single paragraph selection.");
+    }
+  }
+
+  function focusNotes(bookTitle) {
+    currentBookTitle = bookTitle;
+    document.getElementById("note-input").focus();
+  }
+
+  function saveStudyNote() {
+    const input = document.getElementById("note-input");
+    const text = input.value.trim();
+    if (!text) return;
+
+    const notes = JSON.parse(localStorage.getItem("kanz_notes") || "[]");
+    notes.unshift({ book: currentBookTitle, text, date: new Date().toLocaleDateString() });
+    localStorage.setItem("kanz_notes", JSON.stringify(notes));
+    input.value = "";
+    renderSavedNotes();
+  }
+
+  function bookmarkCurrentBook() {
+    const notes = JSON.parse(localStorage.getItem("kanz_notes") || "[]");
+    notes.unshift({ book: currentBookTitle, text: "🔖 Bookmarked volume for quick revision.", date: new Date().toLocaleDateString() });
+    localStorage.setItem("kanz_notes", JSON.stringify(notes));
+    renderSavedNotes();
+  }
+
+  function renderSavedNotes() {
+    const notes = JSON.parse(localStorage.getItem("kanz_notes") || "[]");
+    const label = document.getElementById("notes-count-label");
+    if (label) label.textContent = `${notes.length} Saved Notes & Bookmarks`;
+
+    const list = document.getElementById("saved-notes-list");
+    if (!list) return;
+    if (notes.length === 0) {
+      list.innerHTML = "<em>No saved notes yet. Add your first note above!</em>";
+      return;
+    }
+    list.innerHTML = notes.slice(0, 6).map(n =>
+      `<div style="padding:5px 0; border-bottom:1px solid rgba(255,255,255,0.06);">
+        <strong style="color:var(--gold);">[${n.book}]</strong> ${n.text} <small>(${n.date})</small>
+      </div>`
+    ).join("");
+  }
+
+  /* =========================================================
+     HIDAYAH AI MENTOR WIDGET
+     ========================================================= */
+  function askMentor() {
+    const input = document.getElementById("ai-prompt-input");
+    const log = document.getElementById("ai-chat-log");
+    const query = input.value.trim();
+    if (!query) return;
+
+    let reply = "Great question! You can explore detailed chapters inside the Sacred Sciences, Kids Academy, or Tech Lab portals, or test yourself with the Live Quiz.";
+    const qLower = query.toLowerCase();
+    if (qLower.includes("esp32") || qLower.includes("code") || qLower.includes("python")) {
+      reply = "Open Afaq-ut-Taqniyah → ESP32 Live Circuit Lab for ready-to-copy C++ and Python snippets with pinout diagrams!";
+    } else if (qLower.includes("surah") || qLower.includes("quran") || qLower.includes("hadith")) {
+      reply = "Enter Kanz-ul-Uloom Sanctuary to access Tafsir Ibn Kathir, Sahih Bukhari, and the Word-by-Word Quran Studio.";
+    } else if (qLower.includes("kid") || qLower.includes("story") || qLower.includes("dua")) {
+      reply = "Visit Gulistan-e-Atfal for Qasas-un-Nabiyeen, 40 Masnoon Duas, and interactive star badges.";
+    }
+
+    log.innerHTML += `<div style="margin-top:6px;"><strong style="color:var(--cyan);">You:</strong> ${query}</div>
+                      <div style="margin-top:4px;"><strong style="color:var(--gold);">Hidayah AI:</strong> ${reply}</div>`;
+    log.scrollTop = log.scrollHeight;
+    input.value = "";
+  }
+
+  /* =========================================================
+     SEARCH, BILINGUAL TOGGLE & FOCUS TIMER
+     ========================================================= */
+  function handleSearch(e) {
+    const term = e.target.value.toLowerCase().trim();
+    if (!term) return;
+    if (e.key === "Enter") {
+      if (term.includes("esp") || term.includes("python") || term.includes("robot") || term.includes("ai")) {
+        openPortal("tech");
+      } else if (term.includes("kid") || term.includes("qaida") || term.includes("dua")) {
+        openPortal("kids");
+      } else {
+        openPortal("sacred");
+      }
+    }
+  }
+
+  document.addEventListener("keydown", (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+      e.preventDefault();
+      document.getElementById("global-search").focus();
+    }
+  });
+
+  function toggleLanguage() {
+    currentLang = currentLang === "en" ? "ur" : "en";
+    document.body.classList.toggle("urdu-mode", currentLang === "ur");
+    document.getElementById("lang-label").textContent = currentLang === "en" ? "EN / اردو" : "اردو / EN";
+
+    document.querySelectorAll("[data-en]").forEach(el => {
+      el.textContent = el.getAttribute("data-" + currentLang);
+    });
+  }
+
+  function toggleTimer() {
+    if (timerInterval) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      return;
+    }
+    timerInterval = setInterval(() => {
+      if (timerSeconds <= 0) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        alert("Alhamdulillah! 25-minute Focus Session complete.");
+        return;
+      }
+      timerSeconds--;
+      const m = String(Math.floor(timerSeconds / 60)).padStart(2, "0");
+      const s = String(timerSeconds % 60).padStart(2, "0");
+      document.getElementById("timer-display").textContent = `${m}:${s}`;
+    }, 1000);
+  }
+
+  /* =========================================================
+     QUIZ, CERTIFICATE & FLASHCARDS MODALS
+     ========================================================= */
+  function openModal(id) {
+    document.getElementById(id).classList.add("open");
+    if (id === "flashcards-modal") renderFlashcard();
+    if (id === "quiz-modal") renderQuiz();
+  }
+
+  function closeModal(id) {
+    document.getElementById(id).classList.remove("open");
+  }
+
+  function renderFlashcard() {
+    const card = flashcardsData[flashcardIdx];
+    const box = document.getElementById("flashcard-display");
+    box.style.borderColor = showingAnswer ? "var(--gold)" : "var(--cyan)";
+    box.innerHTML = showingAnswer
+      ? `<div><small style="color:var(--gold); display:block; margin-bottom:6px;">ANSWER</small>${card.a}</div>`
+      : `<div><small style="color:var(--cyan); display:block; margin-bottom:6px;">QUESTION</small>${card.q}</div>`;
+    document.getElementById("flashcard-index").textContent = `${flashcardIdx + 1} / ${flashcardsData.length}`;
+  }
+
+  function flipFlashcard() {
+    showingAnswer = !showingAnswer;
+    renderFlashcard();
+  }
+
+  function nextFlashcard() {
+    flashcardIdx = (flashcardIdx + 1) % flashcardsData.length;
+    showingAnswer = false;
+    renderFlashcard();
+  }
+
+  function prevFlashcard() {
+    flashcardIdx = (flashcardIdx - 1 + flashcardsData.length) % flashcardsData.length;
+    showingAnswer = false;
+    renderFlashcard();
+  }
+
+  function renderQuiz() {
+    document.getElementById("quiz-stage").style.display = "block";
+    document.getElementById("certificate-stage").style.display = "none";
+    const container = document.getElementById("quiz-questions-container");
+    container.innerHTML = quizQuestions.map((item, idx) => `
+      <div style="margin-bottom:12px; padding:10px; background:rgba(255,255,255,0.03); border-radius:10px;">
+        <p style="font-size:0.86rem; font-weight:700; margin-bottom:6px;">${item.q}</p>
+        ${item.options.map((opt, oIdx) => `
+          <label style="display:block; font-size:0.82rem; color:var(--text-muted); margin:4px 0; cursor:pointer;">
+            <input type="radio" name="q_${idx}" value="${oIdx}" ${oIdx === 0 ? "checked" : ""}> ${opt}
+          </label>
+        `).join("")}
+      </div>
+    `).join("");
+  }
+
+  function submitQuiz() {
+    let score = 0;
+    quizQuestions.forEach((item, idx) => {
+      const selected = document.querySelector(`input[name="q_${idx}"]:checked`);
+      if (selected && Number(selected.value) === item.correct) score++;
+    });
+    const pct = Math.round((score / quizQuestions.length) * 100);
+    document.getElementById("cert-score").textContent = `${pct}% (${score}/${quizQuestions.length})`;
+    document.getElementById("quiz-stage").style.display = "none";
+    document.getElementById("certificate-stage").style.display = "block";
+  }
+
+  function resetQuiz() {
+    renderQuiz();
+  }
+
+  function downloadCertificate() {
+    const name = document.getElementById("cert-student-name").value || "Talib-ul-Ilm";
+    const score = document.getElementById("cert-score").textContent;
+    const certText = `====================================================
+      KANZ-UL-ULOOM V6.0 — GOLD TRANSCRIPT
+====================================================
+Awarded To: ${name}
+Assessment Score: ${score}
+Portals Verified: Sacred Sciences | Kids Academy | Robotics & AI
+Date: ${new Date().toDateString()}
+====================================================`;
+    const blob = new Blob([certText], { type: "text/plain" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `Kanz-ul-Uloom-Certificate-${name.replace(/\s+/g, "_")}.txt`;
+    a.click();
+  }
+
+  // Initialize saved notes count on load
+  renderSavedNotes();
+</script>
+</body>
+</html>
